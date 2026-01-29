@@ -1,3 +1,86 @@
+:root {
+  --motion-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --motion-ease-soft: cubic-bezier(0.16, 0.84, 0.44, 1);
+  --motion-fast: 180ms;
+  --motion-mid: 320ms;
+  --motion-slow: 520ms;
+}
+
+body {
+  animation: page-reveal var(--motion-slow) var(--motion-ease) both;
+}
+
+#cards {
+  perspective: 1200px;
+}
+
+#cards div {
+  transform-style: preserve-3d;
+  transition:
+    transform var(--motion-mid) var(--motion-ease),
+    box-shadow var(--motion-mid) var(--motion-ease),
+    opacity var(--motion-fast) var(--motion-ease-soft),
+    filter var(--motion-fast) var(--motion-ease-soft);
+  will-change: transform, opacity;
+}
+
+.faceUp {
+  transform: rotateY(0deg) scale(1);
+  box-shadow: 0 10px 24px oklch(var(--n) / 0.14);
+}
+
+.faceDown {
+  transform: rotateY(180deg) scale(0.98);
+  box-shadow: 0 6px 16px oklch(var(--n) / 0.12);
+}
+
+.faceDown:hover {
+  transform: rotateY(180deg) scale(1);
+  box-shadow: 0 10px 22px oklch(var(--n) / 0.16);
+}
+
+.notVisible {
+  opacity: 0;
+  transform: scale(0.92);
+  filter: blur(2px);
+  pointer-events: none;
+}
+
+#endScreen {
+  animation: end-screen-in var(--motion-mid) var(--motion-ease) both;
+}
+
+@keyframes page-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes end-screen-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body,
+  #cards div,
+  #endScreen {
+    animation: none;
+    transition: none;
+  }
+}
+
 .faceDown {
   background-image: url(../assets/bg.svg);
   background-size: 30%;
